@@ -1,15 +1,26 @@
 import streamlit as st
 import joblib
-import pandas as pd
+import os
 
-# Load model & vectorizer
-model = joblib.load("model.pkl")
-vectorizer = joblib.load("vectorizer.pkl")
-
-st.set_page_config(page_title="Spam Predictor", page_icon="📩")
+# Page config
+st.set_page_config(page_title="SMS Spam Detector", page_icon="📩")
 
 st.title("📩 SMS Spam Detection App")
 st.write("Enter a message and check whether it is **Spam or Not Spam**")
+
+# Safe paths (VERY IMPORTANT)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "model.pkl")
+VECTORIZER_PATH = os.path.join(BASE_DIR, "vectorizer.pkl")
+
+# Load model & vectorizer safely
+try:
+    model = joblib.load(MODEL_PATH)
+    vectorizer = joblib.load(VECTORIZER_PATH)
+    st.success("✅ Model loaded successfully")
+except Exception as e:
+    st.error(f"❌ Error loading model files: {e}")
+    st.stop()
 
 # User input
 user_input = st.text_area("✉️ Enter your message here:")
